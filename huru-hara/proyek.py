@@ -49,4 +49,94 @@ def edit_barang():
             return
     print("Barang tidak ditemukan.")
 
+def lihat_barang():
+    data = baca_barang()
+    if not data:
+        print("Data barang kosong.")
+        return
+    print("\nKode | Nama Barang | Qty | Harga")
+    print("-------------------------------------")
+    for d in data:
+        print(f"{d[0]} | {d[1]} | {d[2]} | {rupiah(int(d[3]))}")
+
+def kasir():
+    data = baca_barang()
+    if not data:
+        print("Data barang kosong.")
+        return
+    total = 0
+    transaksi = []
+    while True:
+        kode = input("Masukkan kode barang: ")
+        gty_beli = int(input("Jumlah beli: "))
+        ditemukan = False
+        for d in data:
+            if d[0] == kode:
+                ditemukan = True
+                if qty_beli <= int(d[2]):
+                    subtotal = qty_beli * int(d[3])
+                    total += subtotal
+                    d[2] = str(int(d[2]) - qty_beli)
+                    transaksi.append(f"{kode} x{qty_beli}")
+                else:
+                    print("Stok tidak mencukupi.")
+                break
+        if not ditemukan:
+            print("Kode barang tidak ditemukkan.")
+            lagi = input("Tambah barang lagi? (y/n): ")
+            if lagi.lower() != "y":
+                break
+    bayar = int(input("Uang bayar: "))
+    print("Total    :", rupiah(total))
+    print("Kembalian:", rupiah(bayar - total))
+    simpan_barang(data)
+    file = open("history.txt", "a")
+    file.write(", ".join(transaksi) + "-->" + rupiah(total) + "\n")
+    file.close()
+    print("Transaksi berhasil disimpan.")
+
+def history():
+    print("\n=== HISTORY TRANSAKSI ===")
+    try:
+        file = open("history.txt", "r")
+        isi = file.read()
+        file.close()
+        if isi.strip() == "":
+            print("Belum ada transaksi.")
+        else:
+            print(isi)
+    except:
+        print("Belum ada transaksi.")
+
+while True:
+    menu_utama()
+    pilih = input("Pilih menu: ")
+    if pilih == "1":
+        while True:
+            menu_pengolahan()
+            sub = input("Pilih: ")
+            if sub == "1":
+                tambah_barang()
+            elif sub == "2":
+                hapus_barang()
+            elif sub == "3":
+                edit_barang()
+            elif sub == "0":
+                break
+    elif pilih == "2":
+        lihat_barang()
+    elif pilih == "3":
+        kasir()
+    elif pilih == "4":
+        history()
+    elif pilih == "0":
+        print("Progran Selesai.")
+        break
+    
+                       
+
+
+
+
+
 
