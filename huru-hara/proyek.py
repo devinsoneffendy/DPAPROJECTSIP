@@ -29,3 +29,24 @@ def baca_barang():
         pass
     return data
 
+def edit_barang():
+    kode = input("Kode barang yang ingin diedit : ")
+    data = baca_barang()
+    for d in data:
+        if d[0] == kode:
+            print("1. Edit Nama")
+            print("2. Edit Quantity")
+            print("3. Edit Harga")
+            pilih = input("Pilih : ")
+            if pilih == "1":
+                d[1] = input("Nama baru : ")
+            elif pilih == "2":
+                d[2] = input("Qty baru : ")
+            elif pilih == "3":
+                d[3] = input("Harga baru : ")
+            simpan_barang(data)
+            print("Data barang berhasil diedit.")
+            return
+    print("Barang tidak ditemukan.")
+
+
