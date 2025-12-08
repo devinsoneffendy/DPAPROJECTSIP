@@ -69,6 +69,12 @@ def edit_barang():
             return
     print("Barang tidak ditemukan.")
 
+def simpan_barang(data):
+    file = open("barang.txt", "w")
+    for d in data:
+        file.write(",".join(d) + "\n")
+    file.close()
+
 def lihat_barang():
     data = baca_barang()
     if not data:
@@ -88,7 +94,7 @@ def kasir():
     transaksi = []
     while True:
         kode = input("Masukkan kode barang: ")
-        gty_beli = int(input("Jumlah beli: "))
+        qty_beli = int(input("Jumlah beli: "))
         ditemukan = False
         for d in data:
             if d[0] == kode:
@@ -152,12 +158,3 @@ while True:
     elif pilih == "0":
         print("Progran Selesai.")
         break
-    
-                       
-
-
-
-
-
-
-
