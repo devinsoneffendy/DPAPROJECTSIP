@@ -1,3 +1,0 @@
-def rupiah(angka):
-    return "Rp{:,.0f}".format(angka).replace(",", ".")
-
